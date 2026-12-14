@@ -1,7 +1,8 @@
 <!doctype html>
 <!--
   Unlisted: nothing on the site links here, and search engines are asked not
-  to index it. Opening mrlinder.com/idea downloads MaxRL_ideas.pdf.
+  to index it. mrlinder.com/idea shows MaxRL_ideas.pdf in the browser, with
+  an optional download link.
 -->
 <html lang="en">
   <head>
@@ -11,29 +12,45 @@
     <title>Steering Alignment via Values — Max Rehman Linder</title>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <noscript>
-      <meta http-equiv="refresh" content="0; url=/idea/MaxRL_ideas.pdf" />
-    </noscript>
     <style>
+      html,
       body {
         margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        font: 16px/1.5 system-ui, sans-serif;
-        color: #111;
-        background: #fff;
+        height: 100%;
       }
-      a { color: inherit; }
+      body {
+        display: flex;
+        flex-direction: column;
+        font: 14px/1.4 system-ui, sans-serif;
+        color: #111;
+        background: #525659;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.5rem 1rem;
+        background: #fff;
+        border-bottom: 1px solid #ddd;
+      }
+      header a {
+        color: inherit;
+        white-space: nowrap;
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        border: 0;
+      }
     </style>
   </head>
   <body>
-    <p>
-      Your download should start. If it doesn't,
-      <a id="pdf" href="/idea/MaxRL_ideas.pdf" download="MaxRL_ideas.pdf">download the PDF</a>.
-    </p>
-    <script>
-      document.getElementById("pdf").click();
-    </script>
+    <header>
+      <span>Steering Alignment via Values — Max Rehman Linder</span>
+      <a href="/idea/MaxRL_ideas.pdf" download="MaxRL_ideas.pdf">Download PDF</a>
+    </header>
+    <iframe src="/idea/MaxRL_ideas.pdf#view=FitH" title="Steering Alignment via Values (PDF)">
+    </iframe>
   </body>
 </html>
